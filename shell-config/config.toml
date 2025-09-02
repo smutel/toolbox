@@ -6,11 +6,6 @@ pin = true
 # lockfile = true
 minimum_release_age = "3d"
 
-[settings.url_replacements]
-"https://get.helm.sh/" = "https://artifactory.preligens.internal/artifactory/helm-sh-remote/"
-"https://github.com/" = "https://artifactory.preligens.internal/artifactory/github-remote/"
-"https://releases.hashicorp.com/" = "https://artifactory.preligens.internal/artifactory/hashicorp-remote/"
-
 [tools]
 awscli = { version = "2.42.7", symlink_bins = "true" }
 direnv = "2.38.2"
@@ -42,6 +37,4 @@ pre-commit = "4.7.0"
 prek = "0.5.12"
 pipx = "1.19.2"
 uv = "0.13.10"
-copier= { version = "9.19.1", uvx_args = "--with copier-templates-extensions" }
 "npm:standard-version" = "9.5.0"
-claude-code = "2.1.332"

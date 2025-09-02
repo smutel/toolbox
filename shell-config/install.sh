@@ -1,5 +1,30 @@
 #!/bin/bash
 
+echo "> Restore ~/.config folder ..."
+cp -rf .config/* ~/.config
+
+if [ -z "$ZSH" ]; then
+  echo "> Installing oh-my-zsh ..."
+  export OVERWRITE_CONFIRMATION="no"
+  export RUNZSH="no"
+  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+else
+  echo "> oh-my-zsh already installed"
+fi
+
+mkdir -p ~/.config/mise
+if [ ! -f ~/.config/mise/config.toml ]; then
+  cp ./config.toml ~/.config/mise
+fi
+mise upgrade -b
+
+if [ ! -d ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-history-substring-search ]; then
+  git clone https://github.com/zsh-users/zsh-history-substring-search ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-history-substring-search -q
+fi
+cp ./.zshrc* ~
+
+exit 0
+
 git_username="$1"
 git_email="$2"
 
@@ -28,10 +53,10 @@ if [[ "$ID" == "ubuntu" ]]; then
     signed-by=/etc/apt/keyrings/docker.asc] \
     https://download.docker.com/linux/ubuntu \
     $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") \
-    stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+    stable" | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
 
   # Keepassrc repository
-  sudo add-apt-repository -y ppa:phoerious/keepassxc > /dev/null
+  sudo add-apt-repository -y ppa:phoerious/keepassxc >/dev/null
 
   # Granted repository
   wget -q -O- https://apt.releases.commonfate.io/gpg | sudo gpg --batch --yes \
@@ -39,15 +64,15 @@ if [[ "$ID" == "ubuntu" ]]; then
   echo "deb [arch=$(dpkg --print-architecture) \
     signed-by=/usr/share/keyrings/common-fate-linux.gpg] \
     https://apt.releases.commonfate.io stable main" | sudo tee \
-    /etc/apt/sources.list.d/common-fate.list > /dev/null
+    /etc/apt/sources.list.d/common-fate.list >/dev/null
 
-  sudo apt update > /dev/null 2>&1
+  sudo apt update >/dev/null 2>&1
   sudo apt install -y build-essential cmake python3-dev vim \
     tmux git keepassxc gnome-tweaks gnome-shell-extensions libfuse2 \
     gnome-shell-extension-manager gimp ttf-mscorefonts-installer \
     filezilla meld audacity shellcheck jq imagemagick build-essential \
     makepasswd direnv granted curl cmake docker-ce docker-ce-cli \
-    containerd.io docker-buildx-plugin docker-compose-plugin> /dev/null 2>&1
+    containerd.io docker-buildx-plugin docker-compose-plugin >/dev/null 2>&1
 
   sudo usermod -a -G docker samuel
 fi
@@ -66,8 +91,8 @@ find . -maxdepth 1 ! -path "." ! -path "./.git" -name ".*" -exec cp -rf {} ~ \;
 if [[ ! -f ~/.bashrc.save ]]; then
   cp ~/.bashrc ~/.bashrc.save
 fi
-cat ~/.bashrc.save > ~/.bashrc
-cat ~/.bashrc_custom >> ~/.bashrc
+cat ~/.bashrc.save >~/.bashrc
+cat ~/.bashrc_custom >>~/.bashrc
 
 echo "Set user in gitconfig ..."
 git config --global user.name "${git_username}"
@@ -114,7 +139,7 @@ vim -i NONE -c VundleUpdate -c quitall
 
 echo "Installing additional stuf for youcompleteme ..."
 cd ~/.vim/bundle/youcompleteme/ && ./install.py --clang-completer \
-  --go-completer > /dev/null
+  --go-completer >/dev/null
 vim -i NONE -c GoInstallBinaries -c quitall
 
 echo "Create ~/bin directory ..."
@@ -126,7 +151,7 @@ curl -sL https://dl.k8s.io/release/"$(curl -Ls \
   https://dl.k8s.io/release/stable.txt)"/bin/linux/amd64/kubectl \
   -o ~/bin/kubectl
 chmod 755 ~/bin/kubectl
-"$HOME"/bin/kubectl completion bash | sudo tee ~/.bash_completion.d/kubectl > /dev/null
+"$HOME"/bin/kubectl completion bash | sudo tee ~/.bash_completion.d/kubectl >/dev/null
 
 GH_URL="https://github.com/ahmetb/kubectx/releases/download/"
 
