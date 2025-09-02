@@ -19,7 +19,7 @@ fi
 ####################
 
 # Create some alias
-if which vim > /dev/null; then
+if which nvim > /dev/null; then
   alias vi='nvim'
 fi
 
@@ -76,20 +76,29 @@ export GPG_TTY
 # Disable pager by default
 export PAGER=""
 
-# Set SSH agent
-export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+if which op > /dev/null; then
+  # Set SSH agent
+  export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+fi
 
 # CLAUDE
-export ANTHROPIC_MODEL="claude-sonnet-5-5"
-export AWS_MCP_PROXY_PROFILES=$(rg '\-\-profile' ~/.aws/config|rg Audit|awk '{print $6}'|sort|uniq|tr '\n' ' ')
-export AWS_REGION=eu-west-1
+if which claude > /dev/null; then
+  export ANTHROPIC_MODEL="claude-sonnet-5-5"
+fi
+
+if [ -f ~/.aws/config ]; then
+  export AWS_MCP_PROXY_PROFILES=$(rg '\-\-profile' ~/.aws/config|rg Audit|awk '{print $6}'|sort|uniq|tr '\n' ' ')
+  export AWS_REGION=eu-west-1
+fi
 
 ####################
 #      SECRETS     #
 ####################
 
-export GITHUB_TOKEN=$(gh auth token)
-export MISE_GITHUB_TOKEN=$GITHUB_TOKEN
+if gh auth status > /dev/null 2>&1; then
+  export GITHUB_TOKEN=$(gh auth token)
+  export MISE_GITHUB_TOKEN=$GITHUB_TOKEN
+fi
 
 if [ -f /dev/shm/.op-env ]; then
   if [ -z "$(cat /dev/shm/.op-env)" ]; then
@@ -97,10 +106,14 @@ if [ -f /dev/shm/.op-env ]; then
   fi
 fi
 
-if [ ! -f /dev/shm/.op-env ]; then
-  op run -- true
-  op-env > /dev/shm/.op-env
-  chmod 600 /dev/shm/.op-env
+if which op > /dev/null; then
+  if [ ! -f /dev/shm/.op-env ]; then
+    op run -- true
+    op-env > /dev/shm/.op-env
+    chmod 600 /dev/shm/.op-env
+  fi
 fi
 
-source /dev/shm/.op-env
+if [ -f /dev/shm/.op-env ]; then
+  source /dev/shm/.op-env
+fi

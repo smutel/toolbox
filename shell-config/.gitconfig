@@ -24,3 +24,6 @@
 [core]
   editor = vim
   excludesfile = ~/.gitignore
+[user]
+	name = smutel
+	email = 12967891+smutel@users.noreply.github.com
