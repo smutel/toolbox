@@ -1,0 +1,47 @@
+[settings]
+always_keep_install = true
+experimental = true
+legacy_version_file = false
+pin = true
+# lockfile = true
+minimum_release_age = "3d"
+
+[settings.url_replacements]
+"https://get.helm.sh/" = "https://artifactory.preligens.internal/artifactory/helm-sh-remote/"
+"https://github.com/" = "https://artifactory.preligens.internal/artifactory/github-remote/"
+"https://releases.hashicorp.com/" = "https://artifactory.preligens.internal/artifactory/hashicorp-remote/"
+
+[tools]
+awscli = { version = "2.42.7", symlink_bins = "true" }
+direnv = "2.38.2"
+gh = "2.106.0"
+k9s = "0.51.0"
+kubectl = "1.37.3"
+kubectx = "0.11.0"
+kubens = "0.11.0"
+python = "3.15.2"
+usage = { version = "7.4.1", workflow = "publish-cli.yml" }
+yq = "4.54.3"
+yamllint = "1.38.0"
+go = "1.27.4"
+ripgrep = "16.0.0"
+ast-grep = "0.51.3"
+lua = "5.5.1"
+node = "26.14.0"
+prettier = "3.10.1"
+markdownlint-cli2 = "0.24.2"
+"npm:markdown-toc" = "1.2.0"
+packer = "1.16.3"
+terraform = "1.17.2"
+fd = "10.5.2"
+fzf = "0.75.0"
+lazygit = "0.66.3"
+tree-sitter = "0.27.2"
+"pipx:sqlfluff" = "4.5.0"
+pre-commit = "4.7.0"
+prek = "0.5.12"
+pipx = "1.19.2"
+uv = "0.13.10"
+copier= { version = "9.19.1", uvx_args = "--with copier-templates-extensions" }
+"npm:standard-version" = "9.5.0"
+claude-code = "2.1.332"
